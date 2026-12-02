@@ -804,7 +804,7 @@ body::before {
 
 .section-title {
     font-family: 'Libre Baskerville', serif;
-    font-size: 3rem;
+    font-size: 2.25rem;
     font-weight: 500;
     font-style: italic;
     margin-bottom: 40px;
@@ -815,14 +815,19 @@ body::before {
 .about-content {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 80px;
-    align-items: center;
+    gap: 64px;
+    align-items: stretch;
+}
+
+.about-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .about-text {
     display: flex;
     flex-direction: column;
-    justify-content: center;
 }
 
 .about-text p {
@@ -833,16 +838,23 @@ body::before {
     margin-bottom: 24px;
 }
 
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
 .about-image {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 400px;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 0;
+    min-width: 0;
 }
 
 .about-img {
     width: 100%;
-    height: 400px;
+    max-width: 360px;
+    height: 100%;
+    min-height: 320px;
     object-fit: cover;
     border-radius: 8px;
     display: block;
@@ -854,6 +866,7 @@ body::before {
     padding: 0;
     background-color: transparent;
     border: none;
+    align-self: stretch;
 }
 
 .image-placeholder.about-img img {
@@ -937,8 +950,14 @@ body::before {
         gap: 40px;
     }
 
+    .about-image {
+        justify-content: flex-start;
+    }
+
     .about-img {
-        height: 300px;
+        max-width: 100%;
+        height: 320px;
+        min-height: 0;
     }
 }
 
@@ -968,7 +987,7 @@ body::before {
     }
 
     .section-title {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
 
     .about-card {

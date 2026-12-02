@@ -245,6 +245,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // Before/After Image Slider
+    // Clip layer uses top/bottom:0 in CSS so it doesn't depend on JS measuring
+    // while the case study is display:none behind the password gate.
     function initBeforeAfterSlider() {
         const slider = document.querySelector('.before-after-slider');
         if (!slider) return;
@@ -252,74 +254,55 @@ document.addEventListener('DOMContentLoaded', function() {
         const handle = slider.querySelector('.slider-handle');
         const afterWrapper = slider.querySelector('.after-image-wrapper');
         const container = slider.querySelector('.before-after-container');
-        const beforeImage = slider.querySelector('.before-image');
-        let isDragging = false;
-        
-        // Set after wrapper height to match before image and ensure images maintain aspect ratio
-        function setHeights() {
-            const afterImage = afterWrapper.querySelector('.after-image');
-            
-            function updateHeights() {
-                if (beforeImage.complete && afterImage.complete) {
-                    const beforeHeight = beforeImage.offsetHeight;
-                    const containerWidth = container.offsetWidth;
-                    
-                    // Set after wrapper height to match before image exactly
-                    afterWrapper.style.height = beforeHeight + 'px';
-                    afterWrapper.style.top = '0';
-                    afterWrapper.style.left = '0';
-                    
-                    // Set after image to match container width (100% of wrapper, which is 50% of container)
-                    // This ensures it shows at natural size, not zoomed
-                    afterImage.style.width = containerWidth + 'px';
-                    afterImage.style.height = 'auto';
-                    afterImage.style.top = '0';
-                }
-            }
-            
-            if (beforeImage.complete && afterImage.complete) {
-                updateHeights();
-            } else {
-                let beforeLoaded = beforeImage.complete;
-                let afterLoaded = afterImage.complete;
-                
-                if (!beforeLoaded) {
-                    beforeImage.addEventListener('load', () => {
-                        beforeLoaded = true;
-                        if (afterLoaded) updateHeights();
-                    });
-                }
-                
-                if (!afterLoaded) {
-                    afterImage.addEventListener('load', () => {
-                        afterLoaded = true;
-                        if (beforeLoaded) updateHeights();
-                    });
-                }
-            }
-        }
-        setHeights();
-        window.addEventListener('resize', setHeights);
-        
+        const afterImage = afterWrapper.querySelector('.after-image');
         const beforeLabel = slider.querySelector('.before-label');
         const afterLabel = slider.querySelector('.after-label');
+        let isDragging = false;
+
+        // Keep the after image as wide as the full container (not the clip).
+        function syncAfterImageWidth() {
+            const containerWidth = container.offsetWidth;
+            if (!containerWidth) return false;
+            afterImage.style.height = '100%';
+            afterImage.style.width = containerWidth + 'px';
+            afterImage.style.maxWidth = 'none';
+            afterImage.style.top = '0';
+            afterImage.style.left = '0';
+            return true;
+        }
+
+        function ensureSync(attempt = 0) {
+            if (syncAfterImageWidth()) return;
+            if (attempt > 40) return;
+            setTimeout(() => ensureSync(attempt + 1), 50);
+        }
+
+        ensureSync();
+        window.addEventListener('resize', syncAfterImageWidth);
+        window.addEventListener('caseStudyUnlocked', () => {
+            setTimeout(ensureSync, 0);
+            setTimeout(ensureSync, 50);
+            setTimeout(ensureSync, 150);
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(() => syncAfterImageWidth());
+            ro.observe(container);
+        }
         
         function updateSlider(position) {
             const percent = Math.max(0, Math.min(100, position));
             handle.style.left = percent + '%';
             afterWrapper.style.width = percent + '%';
+            syncAfterImageWidth();
             
-            // Show/hide labels based on slider position
-            // Show "Before" when slider is more to the right (showing more before image)
-            // Show "After" when slider is more to the left (showing more after image)
+            // After layer covers the left side; show matching label by dominance
             if (percent > 50) {
-                // More before image visible
-                beforeLabel.style.opacity = '1';
-                afterLabel.style.opacity = '0';
-            } else {
-                // More after image visible
                 beforeLabel.style.opacity = '0';
                 afterLabel.style.opacity = '1';
+            } else {
+                beforeLabel.style.opacity = '1';
+                afterLabel.style.opacity = '0';
             }
         }
         
@@ -372,7 +355,7 @@ document.addEventListener('DOMContentLoaded', function() {
         handle.addEventListener('touchstart', (e) => {
             isDragging = true;
             e.preventDefault();
-            document.addEventListener('touchmove', handleTouchMove);
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
             document.addEventListener('touchend', handleTouchEnd);
         });
         
