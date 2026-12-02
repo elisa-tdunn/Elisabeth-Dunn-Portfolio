@@ -252,6 +252,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!slider) return;
         
         const handle = slider.querySelector('.slider-handle');
+        // Base = Before; After is clipped from the right of the handle
         const afterWrapper = slider.querySelector('.after-image-wrapper');
         const container = slider.querySelector('.before-after-container');
         const afterImage = afterWrapper.querySelector('.after-image');
@@ -259,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const afterLabel = slider.querySelector('.after-label');
         let isDragging = false;
 
-        // Keep the after image as wide as the full container (not the clip).
+        // Keep the clipped after image as wide as the full container, anchored right.
         function syncAfterImageWidth() {
             const containerWidth = container.offsetWidth;
             if (!containerWidth) return false;
@@ -267,7 +268,8 @@ document.addEventListener('DOMContentLoaded', function() {
             afterImage.style.width = containerWidth + 'px';
             afterImage.style.maxWidth = 'none';
             afterImage.style.top = '0';
-            afterImage.style.left = '0';
+            afterImage.style.right = '0';
+            afterImage.style.left = 'auto';
             return true;
         }
 
@@ -293,16 +295,19 @@ document.addEventListener('DOMContentLoaded', function() {
         function updateSlider(position) {
             const percent = Math.max(0, Math.min(100, position));
             handle.style.left = percent + '%';
-            afterWrapper.style.width = percent + '%';
+            // After fills from the handle to the right edge
+            afterWrapper.style.left = percent + '%';
+            afterWrapper.style.right = '0';
+            afterWrapper.style.width = 'auto';
             syncAfterImageWidth();
             
-            // After layer covers the left side; show matching label by dominance
+            // Left of handle = Before, right = After
             if (percent > 50) {
-                beforeLabel.style.opacity = '0';
-                afterLabel.style.opacity = '1';
-            } else {
                 beforeLabel.style.opacity = '1';
                 afterLabel.style.opacity = '0';
+            } else {
+                beforeLabel.style.opacity = '0';
+                afterLabel.style.opacity = '1';
             }
         }
         

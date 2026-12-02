@@ -195,12 +195,13 @@
                 
                 <div class="before-after-slider" style="margin-top: 40px; position: relative; width: 100%; border-radius: 24px; overflow: hidden; border: 1px solid #E1E1E3;">
                     <div class="before-after-container" style="position: relative; width: 100%; line-height: 0;">
-                        <div class="before-image-wrapper" style="position: relative; width: 100%;">
-                            <img src="images/Branching conditions images/triggers-original-5.png" alt="Before" class="before-image" style="display: block; width: 100%; height: auto;">
+                        <!-- Base = left of handle -->
+                        <div class="before-image-base" style="position: relative; width: 100%;">
+                            <img src="images/Branching conditions images/triggers-original-3.png" alt="Before" class="before-image" style="display: block; width: 100%; height: auto;">
                         </div>
-                        <!-- top/bottom:0 sizes the clip to the before image without JS measurement -->
-                        <div class="after-image-wrapper" style="position: absolute; top: 0; left: 0; bottom: 0; width: 50%; overflow: hidden; z-index: 2;">
-                            <img src="images/Branching conditions images/triggers-original-3.png" alt="After" class="after-image" style="position: absolute; top: 0; left: 0; height: 100%; width: auto; max-width: none;">
+                        <!-- Right of handle -->
+                        <div class="after-image-wrapper" style="position: absolute; top: 0; right: 0; bottom: 0; left: 50%; overflow: hidden; z-index: 2;">
+                            <img src="images/Branching conditions images/triggers-original-5.png" alt="After" class="after-image" style="position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none;">
                         </div>
                         <div class="slider-handle" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #1a1a1a; cursor: ew-resize; transform: translateX(-50%); z-index: 10;">
                             <div class="slider-handle-circle" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: #1a1a1a; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>
@@ -348,6 +349,6 @@
     </footer>
 
     <script src="password-protection.js"></script>
-    <script src="script.js?v=20261202b"></script>
+    <script src="script.js?v=20261202d"></script>
 </body>
 </html>
