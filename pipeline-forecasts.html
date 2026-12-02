@@ -9,28 +9,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@1,500&family=Noto+Sans+HK:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="case-study.css">
+    <link rel="stylesheet" href="case-study.css?v=20261201ak">
 </head>
 <body>
-    <nav class="navigation case-study-nav">
+    <nav class="navigation case-study-nav" aria-label="Case study">
         <div class="nav-container">
-            <a href="index.html" class="nav-link back-link-nav">
-                <span class="back-arrow">←</span> Back
+            <a href="index.html" class="nav-link back-link-nav" aria-label="Back to home">
+                <span class="back-arrow" aria-hidden="true">←</span>
             </a>
         </div>
     </nav>
 
     <main class="case-study-main">
-        <!-- Hero Container -->
+        <div class="case-hero-stage">
         <div class="case-hero-container">
+            <div class="case-hero-media" aria-hidden="true">
+                <img src="images/flowers.webp" alt="">
+            </div>
             <div class="case-hero-image-wrapper">
                 <img src="images/pipeline-forecast-intro.png" alt="Pipeline Forecasting">
             </div>
             <div class="case-hero-content">
-                <div class="case-study-meta">Lattice • 2023</div>
+                <div class="case-study-meta">Outreach • 2023</div>
                 <h1 class="case-study-title">Pipeline forecasting</h1>
                 <p class="case-study-body">Designing an experience that gives sales leaders real-time visibility into team quotas and clear actions to help teams hit their numbers.</p>
             </div>
+        </div>
         </div>
 
         <!-- Hero Section -->
@@ -383,6 +387,6 @@
     </footer>
 
     <script src="password-protection.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261201p"></script>
 </body>
 </html>

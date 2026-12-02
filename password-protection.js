@@ -17,7 +17,10 @@ const PASSWORD_PROTECTION_ENABLED = true;
     let requiredPassword = null;
     
     // Check for new URL format first
-    if (currentPage.match(/comp-bands(?:\.html)?\/?$/)) {
+    if (currentPage.match(/evidence-based-reviews(?:\.html)?\/?$/)) {
+        caseStudyNum = 7;
+        requiredPassword = 'etdwork';
+    } else if (currentPage.match(/comp-bands(?:\.html)?\/?$/)) {
         // No password protection for comp-bands
         return;
     } else if (currentPage.match(/comp-statements(?:\.html)?\/?$/)) {

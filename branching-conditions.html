@@ -9,20 +9,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@1,500&family=Noto+Sans+HK:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="case-study.css">
+    <link rel="stylesheet" href="case-study.css?v=20261201ak">
 </head>
 <body>
-    <nav class="navigation case-study-nav">
+    <nav class="navigation case-study-nav" aria-label="Case study">
         <div class="nav-container">
-            <a href="index.html" class="nav-link back-link-nav">
-                <span class="back-arrow">←</span> Back
+            <a href="index.html" class="nav-link back-link-nav" aria-label="Back to home">
+                <span class="back-arrow" aria-hidden="true">←</span>
             </a>
         </div>
     </nav>
 
     <main class="case-study-main">
-        <!-- Hero Container -->
+        <div class="case-hero-stage">
         <div class="case-hero-container">
+            <div class="case-hero-media" aria-hidden="true">
+                <img src="images/flowers.webp" alt="">
+            </div>
             <div class="case-hero-image-wrapper">
                 <img src="images/Branching conditions images/triggers-hero.png" alt="Branching Conditions">
             </div>
@@ -31,6 +34,7 @@
                 <h1 class="case-study-title">Branching conditions</h1>
                 <p class="case-study-body">Making automation-building more streamlined by helping admins consolidate related triggers.</p>
             </div>
+        </div>
         </div>
 
         <!-- Hero Section -->
@@ -217,7 +221,7 @@
                     We conducted comparative usability testing with the same 6 customers and 2 additional customers. I was fully expecting users to find Version 1 easier to build. However…
                 </p>
                 
-                <div class="case-findings-grid case-findings-grid-3col">
+                <div class="case-findings-grid case-findings-grid-stack">
                     <div class="case-finding-item">
                         <div class="case-finding-title">6 out of 8 participants struggled with Version 1</div>
                         <div class="case-finding-description">"But I already set [overarching] conditions up above…why are there more 'add condition' buttons here?" — Customer #2</div>
@@ -343,6 +347,6 @@
     </footer>
 
     <script src="password-protection.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261201p"></script>
 </body>
 </html>

@@ -8,33 +8,10 @@ body {
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
+/* No tile/texture overlay on case study pages */
 body::before {
-    content: '' !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        repeating-linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.03) 0px,
-            transparent 1px,
-            transparent 2px,
-            rgba(0, 0, 0, 0.03) 3px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.03) 0px,
-            transparent 1px,
-            transparent 2px,
-            rgba(0, 0, 0, 0.03) 3px
-        );
-    background-size: 4px 4px;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.4;
-    display: block !important;
+    display: none !important;
+    content: none !important;
 }
 
 .case-study-main {
@@ -70,52 +47,70 @@ body::before {
     max-width: 600px;
 }
 
-/* Override navigation for case study pages */
+/* Floating circular glass back control — no nav row */
 body .navigation.case-study-nav {
-    background-color: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    position: fixed;
+    top: 32px;
+    left: 32px;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
     border-bottom: none;
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    z-index: 1000;
+    display: block;
 }
 
 body .navigation.case-study-nav .nav-container {
     max-width: none;
     margin: 0;
-    padding: 0 40px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    padding: 0;
+    height: auto;
+    display: block;
 }
 
 body .navigation.case-study-nav .back-link-nav {
-    color: #1a1a1a;
-    text-decoration: none;
-    font-size: 16px;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    transition: opacity 0.3s ease;
+    justify-content: center;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 0;
+    letter-spacing: 0;
     text-transform: none;
+    background: rgba(255, 253, 251, 0.48);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 12px 32px rgba(17, 24, 39, 0.07);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 body .navigation.case-study-nav .back-link-nav:hover {
-    opacity: 0.7;
+    opacity: 1;
+    background: rgba(255, 253, 251, 0.68);
+    transform: scale(1.04);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 12px 32px rgba(17, 24, 39, 0.1);
 }
 
 body .navigation.case-study-nav .back-arrow {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1;
+    transform: translateX(-1px);
 }
 
 body .nav-link {
@@ -141,54 +136,137 @@ body .footer-copyright {
 }
 
 .case-container {
-    max-width: 980px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: 60px 40px 60px 60px;
+    padding: 38px 40px 19px 40px;
 }
 
-/* Hero Container - New Full Width Hero */
+/* Space between hero card and first content section */
+.case-hero-section .case-container {
+    padding-top: 72px;
+}
+
+/*
+ * First viewport stage: top-pad so the hero card reads centered on land,
+ * without a full-viewport min-height that leaves a huge empty gap before Overview.
+ */
+.case-hero-stage {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: max(48px, calc((100svh - 560px) / 2)) 0 0;
+}
+
+/* Hero card — rounded panel, image left / copy right */
 .case-hero-container {
-    width: 100%;
-    min-height: calc(100vh - 100px);
-    height: calc(100vh - 100px);
-    background-color: #F8F7F4;
-    border-radius: 0 0 100px 100px;
-    padding: 64px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: calc(100% - 80px);
+    max-width: 1100px;
+    min-height: 480px; /* match tallest (evidence-based reviews) across pages */
+    margin: 0 auto;
+    padding: 64px 72px; /* balanced L/R, err on more */
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 64px;
-    margin: 0;
-    margin-bottom: 0;
-    box-sizing: border-box;
+    gap: 56px;
+    /* Much lighter pastel pink wash than homepage about card */
+    background:
+        linear-gradient(rgba(255, 246, 243, 0.82), rgba(255, 246, 243, 0.82)) padding-box,
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 205, 200, 0.55) 38%,
+            rgba(220, 140, 150, 0.4) 70%,
+            rgba(255, 240, 235, 0.85) 100%
+        ) border-box;
+    border: 1.5px solid transparent;
+    border-radius: 48px;
+    backdrop-filter: blur(20px) saturate(1.08);
+    -webkit-backdrop-filter: blur(20px) saturate(1.08);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 12px 32px rgba(17, 24, 39, 0.07);
+}
+
+.case-hero-media {
+    position: absolute;
+    inset: -40%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.case-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(40px);
+    opacity: 0.32;
+    transform: scale(1.15);
+}
+
+/* Extra white layer to keep browns / darks from the photo very soft */
+.case-hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.case-hero-container > :not(.case-hero-media) {
+    position: relative;
+    z-index: 1;
 }
 
 .case-hero-image-wrapper {
-    flex-shrink: 0;
+    flex: 1 1 52%;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: auto;
-    height: 100%;
-    max-width: 50%;
-    position: relative;
-    z-index: 2;
+    min-width: 0;
+    max-width: 560px;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
 .case-hero-image-wrapper img {
-    max-width: 464px;
-    max-height: 358px;
-    width: auto;
+    width: 100%;
     height: auto;
+    max-height: 360px;
     object-fit: contain;
+    display: block;
+    border-radius: 20px;
 }
 
 .case-hero-content {
-    flex: 1;
-    max-width: 455px;
+    flex: 1 1 42%;
+    max-width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Evidence-based reviews: larger hero media, fully rounded */
+.case-hero-container--evidence {
+    min-height: 480px;
+}
+
+.case-hero-container--evidence .case-hero-image-wrapper {
+    flex: 1 1 58%;
+    max-width: 640px;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.case-hero-container--evidence .case-hero-image-wrapper img {
+    max-height: 400px;
+    border-radius: 24px;
+    clip-path: inset(0 round 24px);
 }
 
 .case-study-meta {
@@ -196,14 +274,14 @@ body .footer-copyright {
     color: #666;
     font-family: 'Be Vietnam Pro', sans-serif;
     letter-spacing: 1px;
-    margin-bottom: 8px;
+    margin-bottom: 0;
 }
 
 .case-study-title {
-    font-size: 40px;
+    font-size: 36px;
     font-weight: 600;
     line-height: 1.2;
-    color: #695A50;
+    color: #1a1a1a;
     margin: 0;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
@@ -223,7 +301,7 @@ body .footer-copyright {
 .case-study-body {
     font-size: 16px;
     line-height: 1.8;
-    color: #B5A493;
+    color: #666;
     margin: 0;
     font-family: 'Be Vietnam Pro', sans-serif;
     opacity: 0;
@@ -236,32 +314,49 @@ body .footer-copyright {
 
 @media (max-width: 1024px) {
     .case-hero-container {
+        width: calc(100% - 48px);
         flex-direction: column;
-        height: auto;
-        min-height: 650px;
-        padding: 48px;
-        border-radius: 60px;
+        min-height: 0;
+        padding: 48px 48px;
+        gap: 28px;
+        border-radius: 40px;
     }
-    
+
+    .case-hero-container--evidence .case-hero-image-wrapper img {
+        max-height: 380px;
+    }
+
     .case-hero-image-wrapper {
+        max-width: 100%;
         width: 100%;
-        max-width: 500px;
+    }
+
+    .case-hero-content {
+        max-width: 100%;
     }
     
     .case-study-title {
-        font-size: 2.5rem;
+        font-size: 2.25rem;
     }
 }
 
 @media (max-width: 768px) {
     .case-hero-container {
-        padding: 32px;
-        border-radius: 40px;
-        min-height: 500px;
+        width: calc(100% - 32px);
+        padding: 40px 32px;
+        border-radius: 32px;
+    }
+
+    .case-hero-container--evidence .case-hero-image-wrapper img {
+        max-height: 300px;
+    }
+
+    .case-hero-image-wrapper img {
+        max-height: 240px;
     }
     
     .case-study-title {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
     
     .case-study-body {
@@ -360,17 +455,18 @@ body .footer-copyright {
 }
 
 .case-main-headline {
-    font-size: 2rem;
+    font-size: 1.75rem; /* was 2rem / 32px; −4px */
     font-weight: 600;
     line-height: 1.4;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     letter-spacing: -0.01em;
     font-family: 'Be Vietnam Pro', sans-serif;
+    max-width: 860px;
 }
 
 @media (max-width: 768px) {
     .case-main-headline {
-        font-size: 1.5rem;
+        font-size: 1.25rem; /* was 1.5rem / 24px; −4px */
     }
 }
 
@@ -379,17 +475,15 @@ body .footer-copyright {
     line-height: 1.8;
     color: #333;
     margin-bottom: 25px;
-    max-width: 800px;
+    max-width: 860px;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
 /* Image Section */
 .case-image-section {
-    margin: 0px 0 80px 0;
-    max-width: 980px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 0 40px 0 60px;
+    margin: 6px auto 45px;
+    max-width: 860px;
+    padding: 0 40px;
     position: relative;
     z-index: 2;
 }
@@ -506,9 +600,24 @@ body .footer-copyright {
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
-/* Problem Section */
-.case-problem-section {
-    margin-bottom: 0px;
+/* Major narrative sections — generous vertical rhythm */
+.case-hero-section,
+.case-problem-section,
+.case-discovery-section,
+.case-testing-section,
+.case-final-section {
+    margin-bottom: 0;
+}
+
+.case-problem-section .case-container,
+.case-discovery-section .case-container,
+.case-testing-section .case-container,
+.case-final-section .case-container {
+    padding-top: 45px;
+}
+
+.case-final-section .case-container {
+    padding-bottom: 48px;
 }
 
 .case-section-headline {
@@ -525,7 +634,7 @@ body .footer-copyright {
     line-height: 1.8;
     color: #333;
     margin-bottom: 16px;
-    max-width: 900px;
+    max-width: 860px;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
@@ -541,13 +650,54 @@ body .footer-copyright {
     color: #1a1a1a;
 }
 
+.case-section-list {
+    max-width: 860px;
+    margin: 0 0 16px;
+    padding-left: 0.25em; /* slight indent from body text left edge */
+    list-style: none;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.case-section-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.case-section-list li::before {
+    content: '•';
+    flex: 0 0 auto;
+    color: #333;
+    line-height: 1.8;
+}
+
+.case-section-list-item {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.case-section-list li:last-child {
+    margin-bottom: 0;
+}
+
+.case-section-list strong {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
 /* Design Requirements List */
 .case-design-requirements {
     list-style: none;
     padding: 24px;
     margin: 0;
-    background-color: #F5F5F5;
-    border-radius: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #E1E1E3;
+    border-radius: 24px; /* match case study image radii */
 }
 
 .case-design-requirements li {
@@ -634,12 +784,12 @@ body .footer-copyright {
 
 /* Question Card */
 .case-question-card {
-    background: #F5F5F5;
-    border-left: 4px solid #1a1a1a;
+    background: #FFFFFF;
+    border: 1px solid #E1E1E3;
     padding: 40px;
     margin: 60px 0px 60px 0px;
     max-width: 900px;
-    border-radius: 0 16px 16px 0;
+    border-radius: 24px; /* match case study image radii */
 }
 
 .case-question-label {
@@ -657,7 +807,7 @@ body .footer-copyright {
     line-height: 1.6;
     color: #1a1a1a;
     font-weight: 400;
-    font-style: italic;
+    font-style: normal;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
@@ -707,10 +857,16 @@ body .footer-copyright {
     gap: 16px;
 }
 
+.case-findings-grid-stack {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
 .case-finding-item {
     padding: 30px;
-    background: #F5F5F5;
-    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E1E1E3;
+    border-radius: 24px; /* match case study image radii */
 }
 
 .case-finding-title {
@@ -733,15 +889,59 @@ body .footer-copyright {
     font-style: italic;
 }
 
-/* Final Section */
-.case-final-section {
-    margin-bottom: 0px;
+/* Narrative figures (Cindy Ly–style captions under media) */
+.case-figure {
+    margin: 0;
+}
+
+.case-figure img,
+.case-figure .case-media-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 24px;
+    border: 1px solid #E1E1E3;
+    background: #fff;
+}
+
+.case-figure-caption {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #888;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    max-width: 860px;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .case-hero-stage {
+        padding: max(32px, calc((100svh - 480px) / 2)) 0 0;
+    }
+
+    .case-hero-section .case-container {
+        padding-top: 56px;
+    }
+
+    body .navigation.case-study-nav .back-link-nav {
+        width: 44px;
+        height: 44px;
+    }
+
     .case-container {
-        padding: 100px 20px 60px;
+        padding: 29px 20px 16px;
+    }
+
+    .case-problem-section .case-container,
+    .case-discovery-section .case-container,
+    .case-testing-section .case-container,
+    .case-final-section .case-container {
+        padding-top: 32px;
+    }
+
+    .case-image-section {
+        margin: 3px auto 32px;
+        padding: 0 20px;
     }
     
     .case-hero-title {
@@ -749,7 +949,7 @@ body .footer-copyright {
     }
     
     .case-main-headline {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
     }
     
     .case-section-headline {
